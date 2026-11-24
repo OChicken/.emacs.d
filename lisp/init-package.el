@@ -143,6 +143,7 @@
                company-c-headers
                company-auctex
 	       immortal-scratch
+	       lsp-mode
                ein ; Jupyter notebook client in Emacs
                auctex ; Sophisticated document creation
                ))
@@ -150,8 +151,10 @@
 ;; archived: haskell-mode, slime, copilot, gptel, proof-general
 
 (add-to-list 'load-path (expand-file-name "elpa/claudemacs" user-emacs-directory))
-(add-to-list 'load-path (expand-file-name "elpa/ai-code" user-emacs-directory))
+(add-to-list 'load-path (expand-file-name "elpa/lean4-mode" user-emacs-directory))
+; (add-to-list 'load-path (expand-file-name "elpa/ai-code" user-emacs-directory))
 (dolist (url '("https://github.com/cpoile/claudemacs" ; AI Pair Programming with Claude Code in Emacs
+               "https://github.com/leanprover-community/lean4-mode"
 	       ; "https://github.com/tninja/ai-code-interface.el"
 	       ))
   (package-vc-install-init url))
