@@ -322,11 +322,16 @@ match, so it won't touch a region whose ends differ."
 (set-variable 'sage-shell:use-simple-prompt  t)
 (add-hook 'sage-shell-after-prompt-hook #'sage-shell-view-mode)
 
-;; Run each org-babel python *session* inside its own systemd cgroup.
-;; If it exceeds MemoryMax, the cgroup OOM killer reaps only this
-;; session - Emacs is untouched. MemorySwapMax=0 stops it thrashing swap.
+;; Run each org-babel python *session* inside its own systemd cgroup, so an
+;; overrun reaps only the session and not Emacs.  Only on a login node:
+;; inside a SLURM allocation there is no user systemd manager or session bus
+;; ("Failed to connect to bus"), and SLURM's own job cgroup already caps us.
 (setq org-babel-python-command-session
-      "systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0 python3 -i")
+      (if (and (not (getenv "SLURM_JOB_ID"))
+               (getenv "DBUS_SESSION_BUS_ADDRESS")
+               (zerop (call-process "systemctl" nil nil nil "--user" "is-system-running")))
+          "systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0 python3 -i"
+        "python3 -i"))
 
 
 ; Export ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
