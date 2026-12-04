@@ -127,6 +127,19 @@ match, so it won't touch a region whose ends differ."
    ("~" "~" nil org-mode)    ; code
    ("=" "=" nil org-mode)    ; verbatim
    ("+" "+" nil org-mode)))  ; strike-through
+(wrap-region-add-wrappers
+ '(("`" "`" nil markdown-mode)))
+; check wrap-region-table with
+; (let (rows)
+;   (maphash (lambda (k ws)
+;              (dolist (w ws)
+;                (push (format "%-5S %-6S %-6S %S" k
+;                              (wrap-region-wrapper-left  w)
+;                              (wrap-region-wrapper-right w)
+;                              (wrap-region-wrapper-modes w))
+;                      rows)))
+;            wrap-region-table)
+;   (message "%s" (mapconcat #'identity (sort rows #'string<) "\n")))
 (diminish 'wrap-region-mode)
 
 ;; xclip --- Copy&paste GUI clipboard from text terminal ;;;;;;;;;;;;;;;;;;;;;;
